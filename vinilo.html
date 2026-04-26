@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Kinki - Casiano López</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Portfolio y contacto de Casiano López, diseñador gráfico especializado en branding.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="body">
+
+    <!-- El body se compone de tres partes principales: el header, el main y el footer. El header contiene la navegación
+    principal del sitio, el main alberga el contenido específico de cada página y el footer incluye información
+    adicional como redes sociales y datos de contacto. -->
+
+    <header class="header">
+
+        <!-- El header incluye la navegación principal del sitio, con un logo que enlaza a la página de inicio, un botón
+        hamburguesa para dispositivos móviles y un menú de enlaces a las diferentes secciones del sitio: Proyectos,
+        Sobre mí y Contacto. -->
+
+        <nav class="header__nav">
+            <div class="nav__container">
+
+                <!-- Logo -->
+                <a href="index.html" title="Ir a Inicio">
+                    <picture>
+                        <source srcset="images/logoweb.svg" type="image/svg+xml">
+                        <img src="images/logoweb.svg" class="nav__logo" alt="logo header" loading="lazy">
+                    </picture>
+                </a>
+
+                <!-- Botón hamburguesa -->
+                <button class="nav__menu-btn" id="menuBtn" title="Botón Hamburguesa">☰</button>
+
+                <!-- Menú de navegación -->
+                <ul class="nav__links" id="navLinks">
+                    <li><a href="proyectos.html" title="Ir a Proyectos">Proyectos</a></li>
+                    <li><a href="sobremi.html" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a href="contacto.html" title="Ir a Contacto">Contacto</a></li>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- Contenedor principal del contenido -->
+        <div class="main__container">
+
+            <!-- Imagen principal del proyecto -->
+            <div class="div__img">
+                <picture>
+                    <source srcset="images/baners4-04.webp" type="image/webp">
+                    <img src="images/baners4-04.webp" class="img__principal" alt="banner vinilo" loading="lazy">
+                </picture>
+            </div>
+
+            <section class="project">
+                <div class="project__container">
+
+                    <!-- Título del proyecto -->
+                    <h1 class="project__title">Kinki</h1>
+
+                    <!-- Texto descriptivo dividido en dos columnas -->
+                    <div class="project__text">
+
+                        <p>
+                            Diseño gráfico para “Kinki”, un vinilo recopilatorio que reúne canciones de bandas sonoras
+                            pertenecientes al cine quinqui, abarcando desde los años 70 hasta los 2000. El proyecto se
+                            plantea como un homenaje a unas realidades sociales en muchos aspectos invisibilizadas,
+                            poniendo en valor una corriente cultural que retrata con crudeza y autenticidad una parte de
+                            la historia reciente.
+                        </p>
+
+                        <p>
+                            El concepto visual se inspira en piezas de diseño que evocan la estética de la España de la
+                            posguerra, trasladando ese imaginario a un lenguaje gráfico contemporáneo. La dirección
+                            artística combina elementos tipográficos y compositivos que refuerzan el carácter narrativo
+                            del proyecto, generando una identidad coherente que dialoga con el contexto histórico y
+                            cultural del cine quinqui.
+                        </p>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="vinyl__grid">
+
+                <!-- Imágenes pequeñas -->
+                <img src="images/binil.webp" class="vinyl__img--little" alt="vinilo 1" loading="lazy">
+                <img src="images/ki3-03.webp" class="vinyl__img--little" alt="vinilo 2" loading="lazy">
+                <img src="images/ki4.webp" class="vinyl__img--little" alt="vinilo 3" loading="lazy">
+
+                <!-- Imagen grande -->
+                <img src="images/ki2-02.webp" class="vinyl__img--big" alt="vinilo 4" loading="lazy">
+
+                <!-- Imágenes horizontales -->
+                <img src="images/ki5-05.webp" class="vinyl__img--horizontal" alt="vinilo 5" loading="lazy">
+                <img src="images/ki6-06.webp" class="vinyl__img--horizontal" alt="vinilo 6" loading="lazy">
+
+            </div>
+
+            <!-- Botón para volver a la lista de proyectos -->
+            <div class="main__back">
+                <a href="proyectos.html" class="back__link" title="Ir a Proyectos">Volver a proyectos</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <!-- El footer incluye información adicional como redes sociales y datos de contacto, con un diseño que mantiene la
+        coherencia visual del sitio y facilita el acceso a esta información desde cualquier página. -->
+
+        <div class="footer__container">
+
+            <!-- Redes sociales -->
+            <div class="footer__box--media">
+                <p>Encuéntrame en:</p>
+                <ul class="footer__links" id="footLinks">
+                    <li>
+                        <a href="https://www.instagram.com/caslopezzz/" class="footer__a" target="_blank"
+                            rel="noreferrer" title="Ir a Instagram">
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/joseooduro" class="footer__a" target="_blank" rel="noreferrer"
+                            title="Ir a X">
+                            X
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer__box--copyright">
+                <p>© 2026 Casiano López</p>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer__box--contact">
+                <p class="footer__p">casrtova@gmail.com</p>
+                <p class="footer__p">+34 694257997</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

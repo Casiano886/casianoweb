@@ -1,0 +1,1106 @@
+:root {
+    --color-primary: #111;
+    --color-secondary: rgb(245, 245, 245);
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* En el css se mantiene la siguiente estructura:
+- BODY 
+- HEADER 
+- FOOTER 
+- PROYECTOS 
+- INICIO 
+- CONTACTO 
+- SOBRE MÍ */
+
+/* Configuración general del body */
+.body {
+    min-height: 100vh;              /* Alto completo */
+    display: grid;                  /* Aplica grid */
+    grid-template-rows: auto 1fr auto; /* Distribuye el espacio */
+    background-color: var(--color-secondary); /* Color de fondo */
+    color: var(--color-primary);              /* Color de texto */
+    overflow-x: hidden;                       /* Evita scroll horizontal */
+}
+
+
+/* Header fijo en la parte superior */
+.header {
+    position: sticky; /* Se mantiene visible al hacer scroll */
+    top: 0; /* Pegado arriba */
+    z-index: 100; /* Se mantiene por encima de otros elementos */
+    background-color: var(--color-secondary); /* Color de fondo */
+}
+
+/* Contenedor interno del header */
+.header__nav {
+    padding: 1rem 2rem; /* Espaciado interno */
+}
+
+/* Contenedor principal del menú */
+.nav__container {
+    display: flex; /* Elementos en fila */
+    justify-content: space-between; /* Separación entre logo y links */
+    align-items: center; /* Alineación vertical */
+    max-width: 75rem; /* Ancho máximo */
+    margin: 0 auto; /* Centrado */
+}
+
+/* Logo del sitio */
+.nav__logo {
+    width: 6.25rem; /* Tamaño del logo */
+    height: auto;
+}
+
+/* Lista de enlaces del menú */
+.nav__links {
+    display: flex; /* Enlaces en fila */
+    gap: 2rem; /* Separación entre enlaces */
+    list-style: none; /* Sin viñetas */
+}
+
+/* Estilos de los enlaces */
+.nav__links a {
+    color: var(--color-primary); /* Color del texto */
+    text-decoration: none; /* Sin subrayado */
+    font-weight: 500;
+    font-size: 1.125rem;
+    transition: color 0.2s ease; /* Animación al pasar el ratón */
+    position: relative; /* Necesario para el subrayado animado */
+}
+
+/* Subrayado animado */
+.nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.375rem; /* Distancia del subrayado */
+    width: 100%;
+    height: 0.125rem; /* Grosor del subrayado */
+    background: var(--color-primary);
+    width: 0; /* Comienza invisible */
+    transform-origin: left;
+    transition: width 0.3s ease; /* Animación */
+}
+
+/* Subrayado visible al hacer hover */
+.nav__links a:hover::after {
+    width: 100%;
+    transform-origin: left;
+}
+
+/* Botón del menú móvil (hamburguesa) */
+.nav__menu-btn {
+    display: none; /* Oculto en escritorio */
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    /* Mostrar botón hamburguesa */
+    .nav__menu-btn {
+        display: block;
+    }
+
+    /* Menú móvil oculto inicialmente */
+    .nav__links {
+        position: fixed; /* Se superpone a la pantalla */
+        top: 80px; /* Debajo del header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+
+        flex-direction: column; /* Enlaces en columna */
+        align-items: center;
+        padding: 1rem 0;
+        height: calc(100vh - 80px); /* Ocupa toda la pantalla menos el header */
+        z-index: 998;
+
+        display: none; /* Oculto por defecto */
+
+
+        
+        pointer-events: none; /* No clicable mientras está oculto */
+    }
+
+    /* Menú móvil visible */
+    .nav__links.active {
+         
+        pointer-events: auto; /* Ahora sí clicable */
+        display: flex;
+    }
+}
+/* Contenedor general del footer */
+footer {
+    width: 100%; /* Ocupa todo el ancho */
+    padding: 3rem 2rem 6rem; /* Espaciado superior, lateral e inferior */
+}
+
+/* Contenedor interno del footer */
+.footer__container {
+    width: 100%;
+    max-width: 75rem; /* Ancho máximo centrado */
+
+    display: flex; /* Elementos en fila */
+    justify-content: space-between; /* Separación entre columnas */
+    align-items: flex-start; /* Alineación superior */
+    margin: 0 auto; /* Centrado */
+
+    font-weight: 400;
+    font-size: 1.0625rem;
+}
+
+/* Lista de enlaces del footer */
+.footer__links {
+    list-style: none; /* Sin viñetas */
+    display: flex; /* En fila */
+    gap: 1.5625rem; /* Separación entre enlaces */
+    padding: 0;
+    margin: 0;
+    font-weight: 500;
+    z-index: 1;
+}
+
+/* Enlaces del footer */
+.footer__a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease; /* Animación al pasar el ratón */
+    position: relative; /* Necesario para el subrayado animado */
+}
+
+/* Subrayado animado */
+.footer__a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.375rem; /* Distancia del subrayado */
+    width: 100%;
+    height: 0.125rem; /* Grosor */
+    background: var(--color-primary);
+    width: 0; /* Comienza oculto */
+    transform-origin: left;
+    transition: width 0.3s ease;
+}
+
+/* Subrayado visible al hacer hover */
+.footer__a:hover::after {
+    width: 100%;
+    transform-origin: left;
+}
+
+/* Caja de contacto alineada a la derecha */
+.footer__box--contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    /* Footer en columna y centrado */
+    .footer__container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+    }
+
+    /* Caja de redes centrada */
+    .footer__box--media {
+        text-align: center;
+    }
+
+    /* Enlaces centrados en móvil */
+    .footer__box--media .footer__links {
+        justify-content: center;
+    }
+
+    /* Caja de contacto centrada */
+    .footer__box--contact {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+
+
+
+
+/* Contenedor principal de la sección */
+.main {
+    margin: 4.0625rem auto; /* Margen superior e inferior, centrado horizontalmente */
+    padding: 0 4.0625rem; /* Espaciado lateral */
+}
+
+/* Navegación interna de la sección */
+.main__nav {
+    display: flex; /* Elementos en columna */
+    flex-direction: column;
+    gap: 0; /* Sin separación */
+}
+
+/* Sección principal con dos columnas */
+.main__section {
+    display: flex; /* Elementos en fila */
+    align-items: flex-start; /* Alineación superior */
+    justify-content: space-between; /* Separación entre columnas */
+    gap: 3.125rem; /* Espacio entre columnas */
+    padding: 5rem; /* Espaciado interno */
+}
+
+/* Tarjeta que contiene imagen o contenido */
+.main__card {
+    flex: 1; /* Ocupa la mitad del espacio */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 0 0 1rem; /* Espaciado izquierdo */
+}
+
+/* Imagen principal */
+.main__img {
+    max-width: 37.5rem; /* Ancho máximo */
+    height: auto;
+    border-radius: 0.75rem; /* Bordes redondeados */
+    transition: transform 0.4s ease; /* Animación suave */
+}
+
+/* Efecto zoom al pasar el ratón */
+.main__img:hover {
+    transform: scale(1.05);
+}
+
+/* Contenido textual */
+.main__content {
+    flex: 1; /* Ocupa la otra mitad */
+    padding: 0 1.5625rem 0 0; /* Espaciado derecho */
+}
+
+/* Título dentro del contenido */
+.main__content h2 {
+    font-size: 4rem;
+    margin: 1.25rem 0; /* Separación vertical */
+}
+
+/* Párrafos del contenido */
+.main__content p {
+    font-size: 1.25rem;
+    line-height: 1.5; /* Altura de línea */
+    max-width: 100%;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    .main {
+        padding: 0 10px; /* Menos padding lateral */
+    }
+
+    .main__section {
+        flex-direction: column; /* Pasa a una sola columna */
+        padding: 40px 20px; /* Ajuste de espaciado */
+        gap: 0; /* Sin separación entre bloques */
+    }
+
+    .main__card {
+        padding: 0;
+        width: 100%; /* Ocupa todo el ancho */
+    }
+
+    .main__img {
+        max-width: 100%; /* Imagen fluida */
+    }
+
+    .main__content {
+        padding: 0;
+        text-align: left; /* Alineación estándar */
+    }
+
+    .main__content h2 {
+        font-size: 36px; /* Título más pequeño */
+        margin: 10px 0;
+    }
+
+    .main__content p {
+        font-size: 16px; /* Texto más pequeño */
+    }
+}
+
+/* Responsive tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .main {
+        padding: 0 10px;
+    }
+
+    .main__section {
+        flex-direction: row; /* Dos columnas */
+        gap: 30px;
+        padding: 60px 40px;
+    }
+
+    .main__card {
+        flex: 1;
+        padding: 0;
+    }
+
+    .main__img {
+        max-width: 100%;
+    }
+
+    .main__content {
+        flex: 1;
+        padding: 0;
+    }
+
+    .main__content h2 {
+        font-size: 44px; /* Tamaño intermedio */
+    }
+
+    .main__content p {
+        font-size: 18px;
+    }
+}
+
+/* Breaking point */
+@media (min-width: 1024px) and (max-width: 1328px) {
+
+    .main {
+        padding: 0 10px;
+    }
+
+    .main__section {
+        flex-direction: row;
+        gap: 30px;
+        padding: 60px 40px;
+    }
+
+    .main__card {
+        flex: 1;
+        padding: 0;
+    }
+
+    .main__img {
+        max-width: 100%;
+    }
+
+    .main__content {
+        flex: 1;
+        padding: 0;
+    }
+
+    .main__content h2 {
+        font-size: 44px;
+    }
+
+    .main__content p {
+        font-size: 18px;
+    }
+}
+
+
+/* Contenedor principal de la página del proyecto */
+.main__container {
+    margin: 0 0 5rem 0; /* Separación inferior */
+}
+
+/* Contenedor de la imagen principal */
+.div__img {
+    max-width: 37.5rem; /* Ancho máximo */
+    margin: 4.375rem auto 0 auto; /* Centrado con margen superior */
+}
+
+/* Imagen principal del proyecto */
+.img__principal {
+    width: 100%; /* Imagen fluida */
+    height: auto;
+    border-radius: 0.75rem; /* Bordes redondeados */
+}
+
+/* Sección del proyecto con padding amplio */
+.project {
+    padding: 2.5rem 6.25rem 0 6.25rem;
+}
+
+/* Contenedor interno del proyecto */
+.project__container {
+    max-width: 100%;
+    margin: 0 auto 3.75rem auto; /* Centrado con margen inferior */
+    display: flex;
+    flex-direction: column; /* Elementos en columna */
+}
+
+/* Título del proyecto */
+.project__title {
+    font-size: 2.5rem;
+    margin: 0 0 1.25rem 0;
+}
+
+/* Contenedor del texto del proyecto */
+.project__text {
+    display: flex;
+    justify-content: flex-end; /* Alineación a la derecha */
+    gap: 1.25rem; /* Separación entre elementos */
+}
+
+/* Párrafos del texto del proyecto */
+.project__text p {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    max-width: 100%;
+}
+
+/* Contenedor del botón de volver */
+.main__back {
+    display: flex;
+    justify-content: center;
+    margin: 2.5rem 0 0 0;
+}
+
+/* Botón de volver */
+.back__link {
+    margin: 1.5rem 0 0;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: opacity 0.2s ease;
+}
+
+/* Hover del botón */
+.back__link:hover {
+    opacity: 0.8;
+}
+
+/* Grid de imágenes verticales y horizontales */
+.sev__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas */
+    gap: 1.25rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* Imagen vertical */
+.sev__img--vertical {
+    aspect-ratio: 756 / 1110;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 0.75rem;
+}
+
+/* Imagen horizontal */
+.sev__img--horizontal {
+    aspect-ratio: 1617 / 1079;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 0.75rem;
+}
+
+/* Grid de sección "sobre" */
+.sobre__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas */
+    gap: 1.25rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* Imágenes dentro del grid "sobre" */
+.sobre__grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 1334 / 750;
+    border-radius: 0.75rem;
+}
+
+/* Imagen grande que ocupa dos columnas */
+.sobre__img--big {
+    grid-column: span 2;
+}
+
+/* Grid de vinilos */
+.vinyl__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* Seis columnas */
+    gap: 1.25rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+/* Imágenes del grid de vinilos */
+.vinyl__grid img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    display: block;
+}
+
+/* Imagen pequeña (2 columnas) */
+.vinyl__img--little {
+    grid-column: span 2;
+    aspect-ratio: 750 / 750;
+}
+
+/* Imagen grande (6 columnas) */
+.vinyl__img--big {
+    grid-column: span 6;
+    aspect-ratio: 750 / 750;
+}
+
+/* Imagen horizontal (3 columnas) */
+.vinyl__img--horizontal {
+    grid-column: span 3;
+    aspect-ratio: 1065 / 750;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    .main__container {
+        margin: 0 0 40px 0;
+    }
+
+    .div__img {
+        margin: 20px auto 0 auto;
+        padding: 20px 20px 0 20px;
+    }
+
+    .project {
+        padding: 20px 20px 0 20px;
+    }
+
+    .project__text {
+        flex-direction: column; /* Texto en columna */
+        gap: 20px;
+    }
+
+    .project__text p {
+        font-size: 16px;
+    }
+
+    .sev__grid {
+        grid-template-columns: 1fr; /* Una columna */
+        padding: 0 20px;
+    }
+
+    .sobre__grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    .sobre__img--big {
+        grid-column: span 1; /* Ya no ocupa dos columnas */
+    }
+
+    .vinyl__grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    .vinyl__img--little,
+    .vinyl__img--big,
+    .vinyl__img--horizontal {
+        grid-column: span 1; /* Todas ocupan una columna */
+    }
+}
+
+/* Responsive tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .main__container {
+        margin: 0 0 60px 0;
+    }
+
+    .div__img {
+        margin: 40px auto 0 auto;
+        padding: 20px 20px 0 20px;
+    }
+
+    .project {
+        padding: 30px 20px 0 20px;
+    }
+
+    .project__text p {
+        font-size: 16px;
+    }
+
+    .sev__grid,
+    .sobre__grid,
+    .vinyl__grid {
+        padding: 0 20px;
+    }
+}
+
+/* Breaking point */
+@media (min-width: 1024px) and (max-width: 1328px) {
+
+    .main__container {
+        margin: 0 0 60px 0;
+    }
+
+    .div__img {
+        margin: 40px auto 0 auto;
+        padding: 20px 20px 0 20px;
+    }
+
+    .project {
+        padding: 30px 20px 0 20px;
+    }
+
+    .project__text p {
+        font-size: 16px;
+    }
+
+    .sev__grid,
+    .sobre__grid,
+    .vinyl__grid {
+        padding: 0 20px;
+    }
+}
+
+
+
+
+/* Sección principal de la home */
+.home {
+    display: flex; /* Centra contenido horizontalmente */
+    justify-content: center;
+    align-items: center; /* Centra verticalmente */
+    margin: 2rem 0; /* Separación arriba y abajo */
+}
+
+/* Contenedor interno de la home */
+.home__container {
+    width: 1200px; /* Ancho fijo en escritorio */
+    margin: 0 auto 2rem auto; /* Centrado con margen inferior */
+}
+
+/* Estilos generales del título */
+.home__container h2 {
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Nombre del usuario en la home */
+.home__name {
+    font-size: 70px;
+    text-align: left;
+}
+
+/* Profesión o descripción */
+.home__work {
+    font-size: 70px;
+    text-align: right;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    .home__container {
+        width: 100%; /* Ocupa todo el ancho */
+        padding: 20px; /* Espaciado interno */
+    }
+
+    .home__name {
+        font-size: 40px; /* Tamaño reducido */
+        text-align: left;
+    }
+
+    .home__work {
+        font-size: 40px;
+        text-align: right;
+    }
+}
+
+/* Responsive tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .home__container {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .home__name {
+        font-size: 40px;
+        text-align: left;
+    }
+
+    .home__work {
+        font-size: 40px;
+        text-align: right;
+    }
+}
+
+/* Breaking point */
+@media (min-width: 1024px) and (max-width: 1328px) {
+
+    .home__container {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .home__name {
+        font-size: 60px; /* Tamaño intermedio */
+        text-align: left;
+    }
+
+    .home__work {
+        font-size: 60px;
+        text-align: right;
+    }
+}
+
+/* Contenedor principal del carrusel */
+.carousel {
+    position: relative; /* Necesario para posicionar botones */
+    width: 100%;
+    max-width: 37.5rem; /* Ancho máximo */
+    margin: 0 auto; /* Centrado */
+    overflow: hidden; /* Oculta imágenes fuera del marco */
+    text-align: right;
+}
+
+/* Contenedor deslizante de imágenes */
+.carousel__container {
+    display: flex; /* Imágenes en fila */
+    transition: transform 0.5s ease-in-out; /* Animación del slide */
+}
+
+/* Cada slide del carrusel */
+.carousel__div {
+    min-width: 100%; /* Cada imagen ocupa todo el ancho */
+    position: relative;
+}
+
+/* Imagen del carrusel */
+.carousel__img {
+    width: 100%;
+    height: auto;
+    object-fit: cover; /* Mantiene proporción */
+    display: block;
+    border-radius: 0.75rem;
+}
+
+/* Botones de navegación del carrusel */
+.carousel__btn {
+    position: absolute;
+    top: 50%; /* Centrado vertical */
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+    border: none;
+    color: var(--color-secondary);
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 10; /* Encima de las imágenes */
+    transition: background 0.3s ease;
+}
+
+/* Hover de los botones */
+.carousel__btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Botón anterior */
+.carousel__btn--prev {
+    left: 0.625rem;
+}
+
+/* Botón siguiente */
+.carousel__btn--next {
+    right: 0.625rem;
+}
+
+/* Título del carrusel */
+.carousel__title {
+    text-align: left;
+    margin: 0 0 1.25rem 0;
+    font-size: 2.5rem;
+}
+
+/* Botón de enlace del carrusel */
+.carousel__link {
+    display: inline-block;
+    margin: 1.5rem 0 0;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: opacity 0.2s ease;
+}
+
+/* Hover del botón */
+.carousel__link:hover {
+    opacity: 0.8;
+}
+
+/* Contenedor principal de la sección de contacto */
+.contact {
+    display: flex; /* Elementos en fila */
+    gap: 1.25rem; /* Separación entre columnas */
+    justify-content: center; /* Centrado horizontal */
+    align-items: flex-start; /* Alineación superior */
+    margin: 6rem auto 10rem; /* Espaciado vertical */
+    max-width: 75rem; /* Ancho máximo */
+}
+
+/* Columna de texto */
+.contact__content {
+    max-width: 30rem; /* Limita el ancho del texto */
+}
+
+/* Título de la sección */
+.contact__title {
+    font-size: 2.5rem;
+    margin: 0 0 2rem 0;
+}
+
+/* Texto descriptivo */
+.contact__text {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Contenedor del formulario */
+.form {
+    max-width: 23.75rem; /* Ancho máximo */
+    width: 100%; /* Se adapta al contenedor */
+    margin: 0 0 0 auto; /* Se alinea a la derecha */
+    padding: 1.875rem 1.375rem; /* Espaciado interno */
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* Separación entre campos */
+    background-color: var(--color-secondary);
+    border-radius: 0.75rem;
+    border: 0.03125rem solid; /* Borde fino */
+}
+
+/* Grupo de cada campo del formulario */
+.form__group {
+    display: grid;
+    gap: 0.9rem; /* Separación entre label y campo */
+    color: var(--color-primary);
+}
+
+/* Etiquetas del formulario */
+.form__group label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.02em; /* Ligero espaciado */
+}
+
+/* Campos de entrada y textarea */
+input,
+textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    border: 0.03125rem solid;
+}
+
+/* Área de texto */
+textarea {
+    min-height: 10rem; /* Altura mínima */
+    resize: vertical; /* Solo permite redimensionar verticalmente */
+}
+
+/* Botón de enviar */
+.form__submit {
+    align-self: flex-start; /* Se alinea a la izquierda */
+    padding: 0.875rem 1.875rem;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+/* Hover del botón */
+.form__submit:hover {
+    opacity: 0.8;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    .contact {
+        flex-direction: column; /* Pasa a una sola columna */
+        align-items: center;
+        text-align: center;
+        gap: 2rem;
+        padding: 0 30px; /* Espaciado lateral */
+    }
+
+    .contact__content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .form {
+        max-width: 100%;
+        width: min(100%, 37.5rem); /* Limita el ancho máximo */
+        margin: 0 auto; /* Centrado */
+    }
+
+    .form__group label {
+        text-align: left;
+        width: 100%;
+    }
+}
+
+/* Responsive tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .contact {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        align-items: flex-start;
+        margin: 6rem auto 10rem;
+        max-width: 75rem;
+        padding: 0 30px;
+    }
+
+    .form {
+        margin: 0; /* Elimina margen derecho */
+    }
+}
+
+/* Breaking point */
+@media (min-width: 1024px) and (max-width: 1328px) {
+
+    .contact {
+        flex-direction: row; /* Mantiene dos columnas */
+        gap: 2rem;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 10px;
+    }
+
+    .form {
+        margin: 0;
+    }
+}
+
+
+/* Contenedor principal de la sección "info" */
+.info {
+    display: flex; /* Coloca texto e imagen en fila */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: flex-start; /* Alinea arriba */
+    margin: 6rem auto 10rem; /* Espaciado vertical */
+    max-width: 75rem; /* Ancho máximo */
+    padding: 0 2rem; /* Espaciado lateral */
+    gap: 5rem; /* Separación entre texto e imagen */
+}
+
+/* Columna de texto */
+.info__text {
+    max-width: 45%; /* Ocupa menos de la mitad */
+    margin: 0;
+}
+
+/* Título de la sección */
+.info__title {
+    font-size: 2.5rem;
+    margin: 0 0 2rem 0;
+}
+
+/* Párrafos descriptivos */
+.info__p {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Botón/enlace dentro de la sección */
+.info__link {
+    display: inline-block;
+    margin: 2rem 0 0 0;
+    padding: 12px 24px;
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+}
+
+/* Hover del botón */
+.info__link:hover {
+    opacity: 0.8;
+}
+
+/* Contenedor de la imagen */
+.info__me {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Imagen de la sección */
+.info__img {
+    width: 100%;
+    max-width: 20rem; /* Limita el tamaño */
+    height: auto;
+    border-radius: 0.75rem;
+}
+
+/* Responsive móviles */
+@media (max-width: 768px) {
+
+    .info {
+        flex-direction: column; /* Texto arriba, imagen abajo */
+        text-align: center; /* Centra el contenido */
+        gap: 2rem; /* Reduce separación */
+    }
+
+    .info__text {
+        max-width: 100%; /* Ocupa todo el ancho */
+    }
+
+    .info__title {
+        font-size: 2rem; /* Título más pequeño */
+    }
+
+    .info__me {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 2rem 0 0 0; /* Separación superior */
+    }
+}

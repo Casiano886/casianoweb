@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sobre mí - Casiano López</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Portfolio y contacto de Casiano López, diseñador gráfico especializado en branding.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="body">
+
+    <!-- El body se compone de tres partes principales: el header, el main y el footer. El header contiene la navegación
+    principal del sitio, el main alberga el contenido específico de cada página y el footer incluye información
+    adicional como redes sociales y datos de contacto. -->
+
+    <header class="header">
+
+        <!-- El header incluye la navegación principal del sitio, con un logo que enlaza a la página de inicio, un botón
+        hamburguesa para dispositivos móviles y un menú de enlaces a las diferentes secciones del sitio: Proyectos,
+        Sobre mí y Contacto. -->
+
+        <nav class="header__nav">
+            <div class="nav__container">
+
+                <!-- Logo -->
+                <a href="index.html" title="Ir a Inicio">
+                    <picture>
+                        <source srcset="images/logoweb.svg" type="image/svg+xml">
+                        <img src="images/logoweb.svg" class="nav__logo" alt="logo header" loading="lazy">
+                    </picture>
+                </a>
+
+                <!-- Botón hamburguesa -->
+                <button class="nav__menu-btn" id="menuBtn" title="Botón Hamburguesa">☰</button>
+
+                <!-- Menú de navegación -->
+                <ul class="nav__links" id="navLinks">
+                    <li><a href="proyectos.html" title="Ir a Proyectos">Proyectos</a></li>
+                    <li><a href="sobremi.html" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a href="contacto.html" title="Ir a Contacto">Contacto</a></li>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- Sección principal "Sobre mí" -->
+        <div class="info">
+
+            <!-- Columna de texto -->
+            <div class="info__text">
+                <h2 class="info__title">¡Hola!</h2>
+
+                <p class="info__p">
+                    Soy Casiano López, un estudiante apasionado del diseño en todas sus vertientes,
+                    especializado en identidad visual e imagen corporativa. Mi trayectoria se apoya en una sólida
+                    formación académica, combinada con el desarrollo de proyectos profesionales y culturales.
+                </p>
+
+                <!-- Botón hacia la página de contacto -->
+                <a href="contacto.html" class="info__link" title="Ir a Contacto">Contáctame</a>
+            </div>
+
+            <!-- Columna con la imagen personal -->
+            <div class="info__me">
+                <picture>
+                    <source srcset="images/nuebo.webp" type="image/webp">
+                    <img src="images/nuebo.webp" class="info__img" alt="foto de Casiano López" loading="lazy">
+                </picture>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <!-- El footer incluye información adicional como redes sociales y datos de contacto, con un diseño que mantiene la
+        coherencia visual del sitio y facilita el acceso a esta información desde cualquier página. -->
+
+        <div class="footer__container">
+
+            <!-- Redes sociales -->
+            <div class="footer__box--media">
+                <p>Encuéntrame en:</p>
+                <ul class="footer__links" id="footLinks">
+                    <li>
+                        <a href="https://www.instagram.com/caslopezzz/" class="footer__a" target="_blank"
+                            rel="noreferrer" title="Ir a Instagram">
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/joseooduro" class="footer__a" target="_blank" rel="noreferrer"
+                            title="Ir a X">
+                            X
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer__box--copyright">
+                <p>© 2026 Casiano López</p>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer__box--contact">
+                <p class="footer__p">casrtova@gmail.com</p>
+                <p class="footer__p">+34 694257997</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

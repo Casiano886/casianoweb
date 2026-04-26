@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sevilla 24 - Casiano López</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Portfolio y contacto de Casiano López, diseñador gráfico especializado en branding.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="body">
+
+    <!-- El body se compone de tres partes principales: el header, el main y el footer. El header contiene la navegación
+    principal del sitio, el main alberga el contenido específico de cada página y el footer incluye información
+    adicional como redes sociales y datos de contacto. -->
+
+    <header class="header">
+
+        <!-- El header incluye la navegación principal del sitio, con un logo que enlaza a la página de inicio, un botón
+        hamburguesa para dispositivos móviles y un menú de enlaces a las diferentes secciones del sitio: Proyectos,
+        Sobre mí y Contacto. -->
+
+        <nav class="header__nav">
+            <div class="nav__container">
+
+                <!-- Logo -->
+                <a href="index.html" title="Ir a Inicio">
+                    <picture>
+                        <source srcset="images/logoweb.svg" type="image/svg+xml">
+                        <img src="images/logoweb.svg" class="nav__logo" alt="logo header" loading="lazy">
+                    </picture>
+                </a>
+
+                <!-- Botón hamburguesa -->
+                <button class="nav__menu-btn" id="menuBtn" title="Botón Hamburguesa">☰</button>
+
+                <!-- Menú de navegación -->
+                <ul class="nav__links" id="navLinks">
+                    <li><a href="proyectos.html" title="Ir a Proyectos">Proyectos</a></li>
+                    <li><a href="sobremi.html" title="Ir a Sobre mí">Sobre mí</a></li>
+                    <li><a href="contacto.html" title="Ir a Contacto">Contacto</a></li>
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- Contenedor principal del contenido del proyecto -->
+        <div class="main__container">
+
+            <!-- Imagen principal del proyecto -->
+            <div class="div__img">
+                <picture>
+                    <source srcset="images/vaner.webp" type="image/webp">
+                    <img src="images/vaner.webp" class="img__principal" alt="banner sevilla" loading="lazy">
+                </picture>
+            </div>
+
+            <section class="project">
+                <div class="project__container">
+
+                    <!-- Título del proyecto -->
+                    <h1 class="project__title">Sevilla 24</h1>
+
+                    <!-- Texto descriptivo dividido en dos columnas -->
+                    <div class="project__text">
+
+                        <p>
+                            Identidad visual para “Sevilla 24”, un evento cultural celebrado en Sevilla cuyo propósito
+                            es poner en valor el arte y el diseño andaluz contemporáneo. El proyecto busca construir una
+                            imagen reconocible y coherente que refuerce la visibilidad del talento local, conectando
+                            tradición y actualidad a través de un sistema gráfico versátil y adaptado al contexto
+                            cultural de la ciudad.
+                        </p>
+
+                        <p>
+                            El concepto gráfico se desarrolla a partir de un lenguaje visual pensado para adaptarse a
+                            cualquier formato, garantizando su aplicación en múltiples soportes sin perder consistencia.
+                            La paleta de colores está inspirada en el color de la ciudad de Sevilla lanzado por Pantone, el cual toma como referencia su luz,
+                            su arquitectura y su identidad cultural, generando una atmósfera visual que evoca el
+                            carácter único del entorno.
+                        </p>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="sev__grid">
+
+                <!-- Imagen 1 -->
+                <picture>
+                    <source srcset="images/cartel.jpg" type="image/jpeg">
+                    <img src="images/cartel.jpg" class="sev__img--vertical" alt="sevilla 1" loading="lazy">
+                </picture>
+
+                <!-- Imagen 2 -->
+                <picture>
+                    <source srcset="images/esedos.jpg" type="image/jpeg">
+                    <img src="images/esedos.jpg" class="sev__img--vertical" alt="sevilla 2" loading="lazy">
+                </picture>
+
+                <!-- Imagen 3 -->
+                <picture>
+                    <source srcset="images/es3.webp" type="image/webp">
+                    <img src="images/es3.webp" class="sev__img--horizontal" alt="sevilla 3" loading="lazy">
+                </picture>
+
+                <!-- Imagen 4 -->
+                <picture>
+                    <source srcset="images/agua.webp" type="image/webp">
+                    <img src="images/agua.webp" class="sev__img--horizontal" alt="sevilla 4" loading="lazy">
+                </picture>
+
+            </div>
+
+            <!-- Botón para volver a la lista de proyectos -->
+            <div class="main__back">
+                <a href="proyectos.html" class="back__link" title="Ir a Proyectos">Volver a proyectos</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <!-- El footer incluye información adicional como redes sociales y datos de contacto, con un diseño que mantiene la
+        coherencia visual del sitio y facilita el acceso a esta información desde cualquier página. -->
+
+        <div class="footer__container">
+
+            <!-- Redes sociales -->
+            <div class="footer__box--media">
+                <p>Encuéntrame en:</p>
+                <ul class="footer__links" id="footLinks">
+                    <li>
+                        <a href="https://www.instagram.com/caslopezzz/" class="footer__a" target="_blank"
+                            rel="noreferrer" title="Ir a Instagram">
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/joseooduro" class="footer__a" target="_blank" rel="noreferrer"
+                            title="Ir a X">
+                            X
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer__box--copyright">
+                <p>© 2026 Casiano López</p>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="footer__box--contact">
+                <p class="footer__p">casrtova@gmail.com</p>
+                <p class="footer__p">+34 694257997</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
